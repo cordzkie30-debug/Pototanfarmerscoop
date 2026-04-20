@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pototan Farmers Multi-Purpose Cooperative</title>
+  <meta
+    name="description"
+    content="Pototan Farmers Multi-Purpose Cooperative supports local farmers through loan services, agricultural assistance, and community development in Pototan, Iloilo."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg: #f7f6ef;
+      --surface: #ffffff;
+      --surface-alt: #eef4e7;
+      --text: #1f3523;
+      --muted: #5f6f60;
+      --line: rgba(31, 53, 35, 0.12);
+      --primary: #2f6b37;
+      --primary-dark: #1f4c29;
+      --accent: #93b45e;
+      --earth: #8a6a43;
+      --shadow: 0 18px 45px rgba(24, 47, 29, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --nav-height: 88px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(147, 180, 94, 0.16), transparent 32%),
+        linear-gradient(180deg, #fbfbf7 0%, var(--bg) 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+      scroll-margin-top: calc(var(--nav-height) + 16px);
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .section-heading h2 {
+      margin: 0.4rem 0 0.75rem;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p,
+    p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247, 246, 239, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(31, 53, 35, 0.08);
+    }
+
+    .navbar {
+      min-height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(47, 107, 55, 0.18);
+      background: #fff;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .brand-text strong {
+      font-size: 0.98rem;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 700;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(47, 107, 55, 0.12);
+      color: var(--primary-dark);
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: rgba(47, 107, 55, 0.1);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      margin: 5px auto;
+      background: var(--primary-dark);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--nav-height));
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(12, 18, 13, 0.62), rgba(12, 18, 13, 0.38)),
+        url("images/hero.jpg") center/cover no-repeat;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(5, 8, 6, 0.08), rgba(5, 8, 6, 0.24));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      padding: 4rem 0;
+    }
+
+    .hero .eyebrow,
+    .hero p,
+    .hero-subtitle {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero .eyebrow::before {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .hero h1 {
+      margin: 0.75rem 0 1rem;
+      font-family: "DM Serif Display", serif;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 148px;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(12, 37, 16, 0.25);
+    }
+
+    .btn-secondary {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-card,
+    .info-panel,
+    .service-card,
+    .program-card,
+    .contact-form,
+    .map-placeholder,
+    .contact-highlight,
+    .media-card {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card {
+      padding: 1.15rem 1.25rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 1.2rem;
+    }
+
+    .split-layout,
+    .loan-layout,
+    .contact-layout {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .split-layout {
+      grid-template-columns: 1.05fr 1fr;
+    }
+
+    .loan-layout,
+    .contact-layout {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .media-card {
+      overflow: hidden;
+      min-height: 480px;
+    }
+
+    .media-card img,
+    .program-card img,
+    .image-stack img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .content-stack {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .info-panels {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .info-panel {
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+    }
+
+    .info-panel h3,
+    .group-header h3,
+    .program-copy h3,
+    .contact-highlight h3,
+    .site-footer h3,
+    .site-footer h4 {
+      margin: 0 0 0.45rem;
+    }
+
+    .services {
+      background: linear-gradient(180deg, rgba(238, 244, 231, 0.6), rgba(247, 246, 239, 0.85));
+    }
+
+    .service-group + .service-group {
+      margin-top: 3rem;
+    }
+
+    .group-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .group-header p {
+      max-width: 580px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      padding: 1.6rem;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover,
+    .program-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(47, 107, 55, 0.18);
+      box-shadow: 0 22px 45px rgba(24, 47, 29, 0.16);
+    }
+
+    .service-card h4 {
+      margin: 1rem 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .icon-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(147, 180, 94, 0.2), rgba(47, 107, 55, 0.16));
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .loan-promo {
+      background:
+        radial-gradient(circle at top left, rgba(147, 180, 94, 0.2), transparent 24%),
+        linear-gradient(135deg, #edf7df 0%, #f8fbf2 48%, #edf2e6 100%);
+    }
+
+    .loan-copy {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .loan-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .loan-list span {
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(47, 107, 55, 0.12);
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      padding: 1.6rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(24, 47, 29, 0.2);
+    }
+
+    .highlight-box h3,
+    .highlight-box p {
+      color: #fff;
+    }
+
+    .highlight-label {
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.78;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(47, 107, 55, 0.12);
+      border-radius: var(--radius-md);
+    }
+
+    .contact-highlight {
+      padding: 2rem;
+      background: rgba(31, 53, 35, 0.95);
+      color: #fff;
+    }
+
+    .contact-highlight .eyebrow,
+    .contact-highlight .contact-tagline,
+    .contact-highlight span {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .contact-highlight .eyebrow::before {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .contact-item + .contact-item {
+      margin-top: 1.2rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .image-stack {
+      margin-top: 1.5rem;
+      overflow: hidden;
+      border-radius: 20px;
+      min-height: 220px;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .program-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .program-card img {
+      height: 250px;
+    }
+
+    .program-copy {
+      padding: 1.4rem;
+    }
+
+    .contact {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(238, 244, 231, 0.4));
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-widgets {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .contact-form,
+    .map-embed {
+      padding: 1.6rem;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 0.45rem;
+      font-weight: 700;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(31, 53, 35, 0.12);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid rgba(47, 107, 55, 0.18);
+      border-color: rgba(47, 107, 55, 0.3);
+    }
+
+    .map-embed {
+      overflow: hidden;
+      min-height: 240px;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      min-height: 240px;
+      border: 0;
+      display: block;
+      border-radius: 18px;
+    }
+
+    .site-footer {
+      padding: 3.25rem 0 1.5rem;
+      background: #162d1a;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.6fr;
+      gap: 2rem;
+    }
+
+    .site-footer p,
+    .site-footer h4 {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer-links,
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-links a,
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-links a:hover,
+    .social-links a:hover {
+      background: rgba(147, 180, 94, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .split-layout,
+      .loan-layout,
+      .contact-layout,
+      .footer-layout,
+      .card-grid,
+      .program-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .loan-layout,
+      .contact-layout,
+      .footer-layout {
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --nav-height: 78px;
+      }
+
+      .section {
+        padding: 4.5rem 0;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+        background: rgba(247, 246, 239, 0.98);
+        border: 1px solid rgba(31, 53, 35, 0.08);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .nav-menu.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .split-layout,
+      .loan-layout,
+      .contact-layout,
+      .footer-layout,
+      .card-grid,
+      .program-grid,
+      .hero-stats,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 5rem 0 3.5rem;
+      }
+
+      .media-card {
+        min-height: 320px;
+      }
+
+      .program-card img {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(calc(100% - 1.25rem), var(--container));
+      }
+
+      .brand-text small {
+        font-size: 0.73rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 14vw, 4.1rem);
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .loan-list span,
+      .benefit-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container">
+      <a class="brand" href="#home">
+        <span class="brand-mark">
+          <img src="images/about.jpg" alt="Pototan Farmers Multi-Purpose Cooperative logo">
+        </span>
+        <span class="brand-text">
+          <strong>Pototan Farmers</strong>
+          <small>Multi-Purpose Cooperative</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#programs">Programs</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content reveal">
+        <p class="eyebrow">Rooted in service, growing with farmers</p>
+        <h1>Empowering Farmers in Pototan</h1>
+        <p class="hero-subtitle">
+          Supporting local farmers through financial services, agricultural programs,
+          and community development.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#loan-promo">Apply Now</a>
+          <a class="btn btn-secondary" href="#contact">Contact Us</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <strong>1.5%</strong>
+            <span>Monthly diminishing interest</span>
+          </div>
+          <div class="stat-card">
+            <strong>Farmer-first</strong>
+            <span>Trusted cooperative support services</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container split-layout">
+        <div class="media-card reveal">
+          <img src="images/about.jpg" alt="Farmers in an agricultural setting">
+        </div>
+        <div class="content-stack reveal">
+          <div class="section-heading">
+            <p class="eyebrow">About the cooperative</p>
+            <h2>Building stability and opportunity for farming communities</h2>
+          </div>
+          <p>
+            Pototan Farmers Multi-Purpose Cooperative is a service-oriented cooperative located in
+            Pototan, Iloilo. It aims to uplift the lives of farmers by providing accessible financial
+            services, agricultural assistance, and livelihood opportunities.
+          </p>
+          <div class="info-panels">
+            <article class="info-panel">
+              <h3>Mission</h3>
+              <p>
+                To provide reliable financial and agricultural services that empower farmers and improve
+                their quality of life.
+              </p>
+            </article>
+            <article class="info-panel">
+              <h3>Vision</h3>
+              <p>
+                To be a leading cooperative that promotes sustainable growth and community development
+                in Pototan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Services</p>
+          <h2>Responsive financial and agricultural support designed for local needs</h2>
+          <p>
+            Explore cooperative services that strengthen farm productivity, household resilience, and
+            community well-being.
+          </p>
+        </div>
+
+        <div class="service-group reveal">
+          <div class="group-header">
+            <h3>Loan Services</h3>
+            <p>Accessible financing options with flexible terms for members and farming households.</p>
+          </div>
+          <div class="card-grid service-cards">
+            <article class="service-card">
+              <div class="icon-badge">PHP</div>
+              <h4>Salary Loan</h4>
+              <p>Quick financial assistance for salaried members needing manageable repayment options.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-badge">SL</div>
+              <h4>PSLF Loan</h4>
+              <p>Structured financing support for members seeking dependable cash flow solutions.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-badge">PB</div>
+              <h4>Pangkabuhayan Loan</h4>
+              <p>Funding to help families start or expand livelihood and small business activities.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-badge">AG</div>
+              <h4>Production / Agri Loan</h4>
+              <p>Farm-focused capital for seeds, inputs, labor, equipment, and crop production needs.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-badge">ER</div>
+              <h4>Emergency Loan</h4>
+              <p>Immediate support during urgent situations to reduce financial pressure on members.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-badge">CA</div>
+              <h4>Cash Advance</h4>
+              <p>Fast-release funds for short-term needs with practical terms from a trusted cooperative.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="service-group reveal">
+          <div class="group-header">
+            <h3>Agricultural Services</h3>
+            <p>Hands-on support that helps farmers sustain productivity and market access.</p>
+          </div>
+          <div class="card-grid service-cards single-row">
+            <article class="service-card">
+              <div class="icon-badge">RF</div>
+              <h4>Agricultural Support</h4>
+              <p>Palay buying, farm assistance, and practical support services tailored to local growers.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="service-group reveal">
+          <div class="group-header">
+            <h3>Other Services</h3>
+            <p>Community-based offerings that extend support beyond financing and production.</p>
+          </div>
+          <div class="card-grid service-cards single-row">
+            <article class="service-card">
+              <div class="icon-badge">RT</div>
+              <h4>Retail / Drugstore Services</h4>
+              <p>Convenient access to essential goods and wellness-related products for members.</p>
+            </article>
+            <article class="service-card">
+              <div class="icon-badge">CP</div>
+              <h4>Community Programs</h4>
+              <p>Cooperative-led initiatives that build stronger, healthier, and more resilient communities.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section loan-promo" id="loan-promo">
+      <div class="container loan-layout">
+        <div class="loan-copy reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Featured financing</p>
+            <h2>Our Loan Services</h2>
+            <p>
+              Designed to give members practical access to capital for household needs, livelihood
+              growth, and agricultural productivity.
+            </p>
+          </div>
+
+          <div class="loan-list">
+            <span>Salary Loan</span>
+            <span>PSLF Loan</span>
+            <span>Pangkabuhayan Loan</span>
+            <span>Production / Agri Loan</span>
+            <span>Emergency Loan</span>
+            <span>Cash Advance</span>
+          </div>
+
+          <div class="highlight-box">
+            <p class="highlight-label">Featured Rate</p>
+            <h3>Lowest Interest Rate - 1.5% Monthly</h3>
+            <p>(Diminishing Interest)</p>
+          </div>
+
+          <div class="benefits-grid">
+            <div class="benefit-item">
+              <div class="icon-badge">LOW</div>
+              <span>Pay less interest as your balance gets lower</span>
+            </div>
+            <div class="benefit-item">
+              <div class="icon-badge">FAST</div>
+              <span>Fast Processing</span>
+            </div>
+            <div class="benefit-item">
+              <div class="icon-badge">FLEX</div>
+              <span>Affordable &amp; Flexible Terms</span>
+            </div>
+            <div class="benefit-item">
+              <div class="icon-badge">TRUST</div>
+              <span>Trusted Cooperative</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Apply Now</a>
+            <a class="btn btn-secondary" href="#contact">Contact Us</a>
+          </div>
+        </div>
+
+        <aside class="contact-highlight reveal">
+          <p class="eyebrow">Visit or call us</p>
+          <h3>Reliable financial growth and stability starts here.</h3>
+          <p class="contact-tagline">Your reliable partner for financial growth and stability.</p>
+          <div class="contact-item">
+            <strong>Address</strong>
+            <span>Matias Yusay Street, San Jose Ward, Pototan, Iloilo</span>
+          </div>
+          <div class="contact-item">
+            <strong>Phone</strong>
+            <span>(033) 333 2354</span>
+          </div>
+          <div class="image-stack">
+            <img src="images/services.jpg" alt="Agricultural service support for cooperative members">
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section programs" id="programs">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Programs &amp; projects</p>
+          <h2>Long-term initiatives that strengthen farming livelihoods</h2>
+          <p>
+            Cooperative programs focus on sustainable agriculture, practical support systems, and
+            stronger local communities.
+          </p>
+        </div>
+
+        <div class="program-grid">
+          <article class="program-card reveal">
+            <img src="images/program.jpg" alt="Rice processing facility and harvest activities">
+            <div class="program-copy">
+              <h3>Rice Processing Projects</h3>
+              <p>Improving post-harvest value through better processing, handling, and distribution support.</p>
+            </div>
+          </article>
+          <article class="program-card reveal">
+            <img src="images/program2.jpg" alt="Farmers receiving support in the field">
+            <div class="program-copy">
+              <h3>Farmer Support Programs</h3>
+              <p>Practical assistance, access to resources, and service coordination that help farmers thrive.</p>
+            </div>
+          </article>
+          <article class="program-card reveal">
+            <img src="images/hero.jpg" alt="Agricultural community development in rural Pototan">
+            <div class="program-copy">
+              <h3>Community Development Initiatives</h3>
+              <p>Programs that nurture shared progress, stronger households, and resilient rural communities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Contact us</p>
+            <h2>Let's help you move forward with confidence</h2>
+            <p>
+              Reach out for inquiries about loan applications, cooperative services, and community
+              programs. We're here to support members and future members alike.
+            </p>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <strong>Address</strong>
+              <span>Matias Yusay Street, San Jose Ward, Pototan, Iloilo</span>
+            </div>
+            <div class="contact-item">
+              <strong>Phone</strong>
+              <span>(033) 333 2354</span>
+            </div>
+            <div class="contact-item">
+              <strong>Email</strong>
+              <span>info@pototanfarmerscoop.ph</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-widgets reveal">
+          <form class="contact-form">
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your full name">
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="Your email address">
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="5" placeholder="How can we help you?"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+
+          <div class="map-embed" aria-label="Map location for Pototan Farmers Multi-Purpose Cooperative">
+            <iframe
+              title="Pototan Farmers Multi-Purpose Cooperative Location"
+              src="https://www.google.com/maps?q=Pototan%20Farmers%20Multi-Purpose%20Cooperative&ll=10.9440852,122.6335056&z=17&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <div>
+        <h3>Pototan Farmers Multi-Purpose Cooperative</h3>
+        <p>Supporting local farmers through service, stability, and sustainable community growth.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#programs">Programs</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <div class="social-links" aria-label="Social media links">
+          <a href="#" aria-label="Facebook">Fb</a>
+          <a href="#" aria-label="Instagram">Ig</a>
+          <a href="#" aria-label="YouTube">Yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Pototan Farmers Multi-Purpose Cooperative. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navMenu = document.querySelector(".nav-menu");
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const revealItems = [...document.querySelectorAll(".reveal")];
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    const setActiveLink = () => {
+      const scrollPoint = window.scrollY + 140;
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute("id");
+        const matchingLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+
+        if (!matchingLink) {
+          return;
+        }
+
+        const isActive = scrollPoint >= sectionTop && scrollPoint < sectionTop + sectionHeight;
+        matchingLink.classList.toggle("active", isActive);
+      });
+    };
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.18,
+      }
+    );
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    window.addEventListener("scroll", setActiveLink);
+    window.addEventListener("load", setActiveLink);
+
+    const contactForm = document.querySelector(".contact-form");
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const submitButton = contactForm.querySelector("button[type='submit']");
+        if (submitButton) {
+          submitButton.textContent = "Message Sent";
+          submitButton.disabled = true;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
